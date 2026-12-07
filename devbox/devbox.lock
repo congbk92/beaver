@@ -1,6 +1,44 @@
 {
   "lockfile_version": "1",
   "packages": {
+    "bun@latest": {
+      "last_modified": "2026-12-01T11:01:33Z",
+      "resolved": "github:NixOS/nixpkgs/0239e8531fa85b5e6c75eb4bac462c20a9aae230#bun",
+      "source": "devbox-search",
+      "version": "1.4.4",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/92ivw8fpllmvx9wdk923qk841g5d738v-bun-1.4.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/92ivw8fpllmvx9wdk923qk841g5d738v-bun-1.4.4"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/h69bg9fqybvpp0wv1kpnp1g8glpqsjzm-bun-1.4.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/h69bg9fqybvpp0wv1kpnp1g8glpqsjzm-bun-1.4.4"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/bgip03q613kv21hdvc81xgir5w2ldg7b-bun-1.4.4",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/bgip03q613kv21hdvc81xgir5w2ldg7b-bun-1.4.4"
+        }
+      }
+    },
     "claude-code@2.1.318": {
       "last_modified": "2026-11-08T17:16:14Z",
       "resolved": "github:NixOS/nixpkgs/f6bf1059f02576e0b913c7b49d5e4eb6dda9cc22#claude-code",

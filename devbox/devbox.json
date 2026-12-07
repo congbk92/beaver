@@ -29,7 +29,8 @@
     "glab@latest",
     "go-task@latest",
     "temporal-cli@latest",
-    "claude-code@2.1.318"
+    "claude-code@2.1.318",
+    "bun@latest"
   ],
   "shell": {
     "scripts": {
