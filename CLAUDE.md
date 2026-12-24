@@ -47,6 +47,8 @@ Defines globally installed packages via [devbox](https://www.jetify.com/devbox);
 ### nvim/config
 A git submodule (fork of kickstart.nvim). Custom plugins go in `nvim/config/lua/custom/plugins/`. The main `init.lua` imports from `custom.plugins` automatically.
 
+Clipboard provider is chosen at startup by `nvim/config/lua/custom/clipboard.lua` (must run before anything calls `has('clipboard')`): OSC 52 inside herdr/SSH, `clip.exe`+`powershell.exe` on WSL, otherwise Neovim's own detection, OSC 52 as last resort. herdr 0.9 forwards OSC 52 *writes* to the client clipboard but never answers OSC 52 *queries*, so inside herdr paste must come from a local tool. Don't rely on `wl-copy` here: it only works on this machine because the nix nvim wrapper adds it to nvim's PATH.
+
 ### fzf
 Uses fd as the default file finder (`FZF_DEFAULT_COMMAND`). The `CTRL-G` key is bound to `lgx` by `lgx/source.sh`.
 
