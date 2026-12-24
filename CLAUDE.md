@@ -45,7 +45,14 @@ Defines globally installed packages via [devbox](https://www.jetify.com/devbox);
 | `herdr/`    | Yes       | No        | Symlinks `herdr/config.toml` → `~/.config/herdr/config.toml`; `prefix+f` opens an fzf directory picker and creates a workspace there |
 
 ### nvim/config
-A git submodule (fork of kickstart.nvim). Custom plugins go in `nvim/config/lua/custom/plugins/`. The main `init.lua` imports from `custom.plugins` automatically.
+A git submodule (fork of kickstart.nvim): `origin` is the fork, `upstream` is `nvim-lua/kickstart.nvim`. `master` mirrors upstream, customisation lives on `my-config` (checked out). Custom plugins go in `nvim/config/lua/custom/plugins/`. The main `init.lua` imports from `custom.plugins` automatically.
+
+Sync with upstream by **rebasing** (keep `my-config` linear, no merge commits), then bump the submodule pointer here:
+```sh
+git -C nvim/config fetch upstream
+git -C nvim/config rebase upstream/master my-config && git -C nvim/config push --force-with-lease origin my-config
+git -C nvim/config fetch . upstream/master:master && git -C nvim/config push origin master   # fast-forward mirror
+```
 
 Clipboard provider is chosen at startup by `nvim/config/lua/custom/clipboard.lua` (must run before anything calls `has('clipboard')`): OSC 52 inside herdr/SSH, `clip.exe`+`powershell.exe` on WSL, otherwise Neovim's own detection, OSC 52 as last resort. herdr 0.9 forwards OSC 52 *writes* to the client clipboard but never answers OSC 52 *queries*, so inside herdr paste must come from a local tool. Don't rely on `wl-copy` here: it only works on this machine because the nix nvim wrapper adds it to nvim's PATH.
 
